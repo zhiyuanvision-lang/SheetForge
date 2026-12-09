@@ -1,0 +1,47 @@
+{
+  "name": "sheetforge-marketplace",
+  "owner": {
+    "name": "Zhiyuan Vision",
+    "email": "contact@zhiyuanv.com"
+  },
+  "plugins": [
+    {
+      "name": "sheetforge",
+      "source": "./packages/claude-plugin",
+      "version": "0.1.0",
+      "description": "Local data wrangler, <800-token statistical profiler, N:M join invariant audit ledger, real .xlsx formula engine, and SVG BI studio for CSV, TSV, JSONL, Markdown & Excel across Cursor, Claude Code, Codex, DSH & VS Code.",
+      "keywords": [
+        "data",
+        "excel",
+        "bi",
+        "data wrangler",
+        "xlsx",
+        "csv",
+        "tsv",
+        "jsonl",
+        "markdown",
+        "markdown table",
+        "pivot table",
+        "data cleaning",
+        "etl",
+        "join audit",
+        "sum conservation",
+        "openrefine",
+        "mito",
+        "databutton",
+        "pandas",
+        "svg chart",
+        "mcp",
+        "cursor",
+        "claude code",
+        "codex",
+        "deepseek",
+        "vscode",
+        "表格清洗",
+        "透视分析",
+        "数据画像",
+        "sheetforge"
+      ]
+    }
+  ]
+}

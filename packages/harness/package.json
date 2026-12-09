@@ -1,0 +1,84 @@
+{
+  "name": "dsh-sheetforge",
+  "version": "0.1.0",
+  "description": "Local data wrangler, <800-token statistical profiler, N:M join invariant audit ledger, real .xlsx formula engine, and SVG BI studio for CSV, TSV, JSONL, Markdown & Excel across Cursor, Claude Code, Codex, DSH & VS Code.",
+  "homepage": "https://zhiyuanv.com/sheetforge.html",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/zhiyuanvision-lang/SheetForge.git",
+    "directory": "packages/harness"
+  },
+  "author": "Zhiyuan Vision (北京智元视界科技有限公司)",
+  "license": "SEE LICENSE IN LICENSE.md",
+  "keywords": [
+    "deepseek-harness",
+    "dsh",
+    "dsh-plugin",
+    "dsh-bundle",
+    "data",
+    "excel",
+    "bi",
+    "data wrangler",
+    "xlsx",
+    "csv",
+    "tsv",
+    "jsonl",
+    "markdown",
+    "markdown table",
+    "pivot table",
+    "data cleaning",
+    "etl",
+    "join audit",
+    "sum conservation",
+    "openrefine",
+    "mito",
+    "databutton",
+    "pandas",
+    "svg chart",
+    "mcp",
+    "cursor",
+    "claude code",
+    "codex",
+    "deepseek",
+    "vscode",
+    "表格清洗",
+    "透视分析",
+    "数据画像",
+    "sheetforge"
+  ],
+  "type": "module",
+  "engines": {
+    "dsh": ">=0.2.0-0 <1.0.0"
+  },
+  "exports": {
+    ".": "./host.js",
+    "./client": "./client.js",
+    "./package.json": "./package.json",
+    "./cordis.patch.yml": "./cordis.patch.yml",
+    "./locale/*.json": "./locale/*.json"
+  },
+  "files": [
+    "host.js",
+    "client.js",
+    "bin",
+    "web",
+    "locale/*.json",
+    "cordis.patch.yml",
+    "README.md",
+    "README.zh.md",
+    "LICENSE.md"
+  ],
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "inject": [
+        "@deepseek-ai/dsh-client-ui-renderer",
+        "@deepseek-ai/dsh-client-ui-sidebar-documentpreview",
+        "@deepseek-ai/dsh-client-ui-sidebar-right"
+      ]
+    }
+  }
+}

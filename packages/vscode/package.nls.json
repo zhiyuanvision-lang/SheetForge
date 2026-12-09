@@ -1,0 +1,18 @@
+{
+  "displayName": "Data Wrangler, Excel & BI · SheetForge",
+  "description": "Local data wrangler, <800-token statistical profiler, N:M join invariant audit ledger, real .xlsx formula engine, and SVG BI studio for CSV, TSV, JSONL, Markdown & Excel across Cursor, Claude Code, Codex, DSH & VS Code.",
+  "sheetforge.openStudio.title": "SheetForge: Open Data Wrangler & BI Studio",
+  "sheetforge.profileActiveFile.title": "SheetForge: Profile Active CSV / TSV / JSONL File",
+  "sheetforge.rateExtension.title": "SheetForge: Rate 5 Stars ⭐",
+  "walkthrough.title": "Get Started with SheetForge Data Wrangler & Excel BI in 30s",
+  "walkthrough.description": "Profile CSV/Excel in <800 tokens, catch N:M join fan-out & sum drift, and export real .xlsx workbooks with formulas and SVG charts.",
+  "walkthrough.stepProfile.title": "1. Profile Tabular Data in <800 Privacy-Safe Tokens",
+  "walkthrough.stepProfile.description": "Inspect CSV, TSV, JSONL, Markdown tables, or .xlsx files locally with inferred types, quantiles, IQR outliers, and automatic PII masking.\n[Profile Active File](command:sheetforge.profileActiveFile)",
+  "walkthrough.stepProfile.media": "walkthroughs/step-profile.en.md",
+  "walkthrough.stepLedger.title": "2. Run Deterministic Recipes with Invariant Audit Ledger",
+  "walkthrough.stepLedger.description": "Catch silent row drops, N:M join fan-out multiplication, null-key loss, and numeric sum conservation drift before exporting.",
+  "walkthrough.stepLedger.media": "walkthroughs/step-ledger.en.md",
+  "walkthrough.stepExport.title": "3. Export Real .xlsx Formulas & Crisp SVG BI Charts",
+  "walkthrough.stepExport.description": "Generate OpenXML .xlsx workbooks with live Excel <f>SUM(...)</f> formulas alongside cached values, plus bar/line/scatter/pareto SVG charts.\n[Open SheetForge Studio](command:sheetforge.openStudio)",
+  "walkthrough.stepExport.media": "walkthroughs/step-export.en.md"
+}

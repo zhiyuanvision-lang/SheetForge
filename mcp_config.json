@@ -1,0 +1,12 @@
+{
+  "mcpServers": {
+    "sheetforge": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "sheetforge-mcp@0.1.0",
+        "mcp"
+      ]
+    }
+  }
+}

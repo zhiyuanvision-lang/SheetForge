@@ -1,0 +1,18 @@
+{
+  "displayName": "本地表格数据清洗与透视分析 · SheetForge",
+  "description": "本地表格清洗与透视分析：纯离线读写含公式 .xlsx 与 CSV/JSONL，输出 <800 Token 脱敏画像、Join 扇出与总和守恒审计账本及 SVG 图表，数据不出本机。",
+  "sheetforge.openStudio.title": "SheetForge: 打开数据清洗与 Excel BI 工作台",
+  "sheetforge.profileActiveFile.title": "SheetForge: 分析当前表格文件统计画像",
+  "sheetforge.rateExtension.title": "SheetForge: 五星好评鼓励 ⭐",
+  "walkthrough.title": "30 秒上手 SheetForge 本地表格清洗与 Excel BI 工作台",
+  "walkthrough.description": "纯离线生成 <800 Token 脱敏统计画像、拦截 N:M Join 扇出与总和漂移，并导出带实时公式的 .xlsx 与 SVG 图表。",
+  "walkthrough.stepProfile.title": "1. 生成 <800 Token 隐私脱敏统计画像",
+  "walkthrough.stepProfile.description": "本地解析 CSV、TSV、JSONL、Markdown 表格与 .xlsx，自动推断列类型、分位数、IQR 离群点并掩码 PII 字段。\n[分析当前表格](command:sheetforge.profileActiveFile)",
+  "walkthrough.stepProfile.media": "walkthroughs/step-profile.zh-cn.md",
+  "walkthrough.stepLedger.title": "2. 不变量审计账本拦截 Join 扇出与总和漂移",
+  "walkthrough.stepLedger.description": "确定性执行清洗透视流水线，实时捕获静默丢行、N:M 关联膨胀与金额总和守恒异常。",
+  "walkthrough.stepLedger.media": "walkthroughs/step-ledger.zh-cn.md",
+  "walkthrough.stepExport.title": "3. 导出含 Excel 实时公式的 .xlsx 与 SVG BI 图表",
+  "walkthrough.stepExport.description": "纯 TS ZIP+XML 生成带 <f>SUM(...)</f> 公式与缓存值的真 .xlsx，并渲染柱状/折线/散点/帕累托 SVG 图表。\n[打开 SheetForge 工作台](command:sheetforge.openStudio)",
+  "walkthrough.stepExport.media": "walkthroughs/step-export.zh-cn.md"
+}
