@@ -1,5 +1,7 @@
 # Data Wrangler, Excel & BI · SheetForge
 
+[![zhiyuanvision-lang/SheetForge MCP server](https://glama.ai/mcp/servers/zhiyuanvision-lang/SheetForge/badges/score.svg)](https://glama.ai/mcp/servers/zhiyuanvision-lang/SheetForge)
+
 > **100% local tabular data wrangler, privacy-safe `<800-token` profiler, N:M join invariant audit ledger, real OpenXML `.xlsx` formula engine, and deterministic SVG BI studio — zero cloud calls, zero native addons.**
 
 ![SheetForge Demo](assets/demo-sheetforge-en.gif)
