@@ -3,7 +3,7 @@ name: sheetforge
 description: Profile CSV, TSV, JSONL, Markdown tables, and .xlsx workbooks (<800 tokens), verify join key cardinality & numeric sum conservation before merging tables, and guide deterministic data cleaning recipes and Excel formula exports.
 ---
 
-# Data Wrangler, Excel & BI · SheetForge
+# Excel Data Cleaning & Pivot · SheetForge
 
 SheetForge enforces disciplined, deterministic tabular engineering so AI agents never blow context limits with raw CSV rows, leak PII, or multiply revenue totals through silent N:M join fan-out.
 

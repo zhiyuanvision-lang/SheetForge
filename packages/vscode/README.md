@@ -1,6 +1,6 @@
-# Data Wrangler, Excel & BI · SheetForge
+# Excel Data Cleaning & Pivot · SheetForge
 
-**Local data wrangler, `<800-token` statistical profiler, `N:M` join invariant audit ledger, real `.xlsx` formula engine, and deterministic SVG BI studio for CSV, TSV, JSONL, Markdown & Excel across Cursor, Claude Code, Codex, DeepSeek Harness, VS Code, and Antigravity.**
+**Excel data cleaning and pivot table: dedupe, fill blanks and filter CSV, JSONL and .xlsx files, join tables with fan-out and sum checks, export Excel with live formulas or SVG charts. Local data wrangler for Cursor, Claude Code, VS Code.**
 
 SheetForge keeps spreadsheet cleaning, profiling, joining, and BI charting 100% on your machine using pure TypeScript and Node.js built-ins — no cloud uploads, no Python/pandas runtime, and no native C++ addons.
 

@@ -1,4 +1,4 @@
-# Data Wrangler, Excel & BI · SheetForge — One-Click MCP Installation Guide (`llms-install.md`)
+# Excel Data Cleaning & Pivot · SheetForge — One-Click MCP Installation Guide (`llms-install.md`)
 
 SheetForge (`sheetforge-mcp`) is a 100% local Node.js (>= 24) MCP server and Studio for tabular data wrangling, privacy-safe statistical profiling (<800 tokens), join invariant auditing, and real OpenXML `.xlsx` formula & SVG BI chart export. It handles RFC 4180 CSV/TSV, JSONL, Markdown tables, and `.xlsx` workbooks via pure TypeScript ZIP + `node:zlib` with **zero cloud calls, zero native C++ addons, and zero Python/pandas dependencies**.
 

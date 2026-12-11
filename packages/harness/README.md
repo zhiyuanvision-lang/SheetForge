@@ -1,4 +1,4 @@
-# Data Wrangler, Excel & BI · SheetForge (`dsh-sheetforge`)
+# Excel Data Cleaning & Pivot · SheetForge (`dsh-sheetforge`)
 
 Local tabular data wrangler, privacy-safe `<800-token` statistical profiler, N:M join invariant audit ledger, pure-TypeScript `.xlsx` formula engine, and deterministic SVG BI studio inside DeepSeek Harness.
 

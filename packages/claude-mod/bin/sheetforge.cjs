@@ -8766,19 +8766,33 @@ function applyPromoEvent(state, id, event, form, now, app) {
 // ../../packages/kit-core/dist/products.generated.js
 var GENERATED_PRODUCTS = [
   { id: "archlens", name: "ArchLens", homeDir: ".archlens" },
-  { id: "bothpage", name: "BothPage", homeDir: ".bothpage" },
+  { id: "bidmatch", name: "BidMatch", homeDir: ".bidmatch" },
+  { id: "bothpage", name: "NoteButler", homeDir: ".bothpage" },
+  { id: "citeproof", name: "CiteProof", homeDir: ".citeproof" },
   { id: "claimdiff", name: "ClaimDiff", homeDir: ".claimdiff" },
+  { id: "cvtailor", name: "CVTailor", homeDir: ".cvtailor" },
   { id: "domcraft", name: "DomCraft", homeDir: ".domcraft" },
+  { id: "exampress", name: "ExamPress", homeDir: ".exampress" },
   { id: "glotgrid", name: "GlotGrid", homeDir: ".glotgrid" },
+  { id: "gradenote", name: "GradeNote", homeDir: ".gradenote" },
   { id: "inkmap", name: "Inkmap", homeDir: ".inkmap" },
+  { id: "invosift", name: "InvoSift", homeDir: ".invosift" },
   { id: "keepfix", name: "KeepFix", homeDir: ".keepfix" },
   { id: "pactpulse", name: "PactPulse", homeDir: ".pactpulse" },
+  { id: "payslice", name: "PaySlice", homeDir: ".payslice" },
+  { id: "plaintone", name: "PlainTone", homeDir: ".plaintone" },
   { id: "planvas", name: "Planvas", homeDir: ".planvas" },
   { id: "proofstage", name: "ProofStage", homeDir: ".proofstage" },
+  { id: "redmast", name: "RedMast", homeDir: ".redmast" },
   { id: "schemadock", name: "SchemaDock", homeDir: ".schemadock" },
+  { id: "scorelens", name: "ScoreLens", homeDir: ".scorelens" },
   { id: "sheetforge", name: "SheetForge", homeDir: ".sheetforge" },
   { id: "shipshield", name: "ShipShield", homeDir: ".shipshield" },
+  { id: "thesisfit", name: "ThesisFit", homeDir: ".thesisfit" },
+  { id: "tokenlid", name: "TokenLid", homeDir: ".tokenlid" },
+  { id: "undovault", name: "UndoVault", homeDir: ".undovault" },
   { id: "warmpass", name: "WarmPass", homeDir: ".warmpass" },
+  { id: "welayout", name: "WeLayout", homeDir: ".welayout" },
   { id: "wiredag", name: "WireDag", homeDir: ".wiredag" }
 ];
 
@@ -10997,7 +11011,7 @@ var import_node_path14 = require("node:path");
 // package.json
 var package_default = {
   name: "sheetforge",
-  version: "0.1.0",
+  version: "0.1.1",
   private: true,
   type: "module",
   description: "Local data wrangler, <800-token statistical profiler, N:M join invariant audit ledger, real .xlsx formula engine, and SVG BI studio for CSV, TSV, JSONL, Markdown & Excel across Cursor, Claude Code, Codex, DSH & VS Code.",
@@ -11009,13 +11023,13 @@ var package_default = {
     typecheck: "tsc --noEmit",
     test: "npm run build && node --test test/*.test.ts",
     "test:platform": "node ../../packages/kit-test/bin/yunfan-test.mjs",
-    check: "node /tmp/yunfan-release-run/prebuild-gate.mjs check",
-    "check:claude": "node /tmp/yunfan-release-run/prebuild-gate.mjs check:claude",
+    check: "npm run typecheck && npm test && yunfan-release manifests --check && yunfan-release parity",
+    "check:claude": "yunfan-release check-claude-plugin",
     "verify:release": "yunfan-release verify",
     "test:kit": "npm run check",
     serve: "node dist/bin/sheetforge.cjs serve",
     "record:gifs": "node scripts/record-demo-gifs.mjs",
-    "package:release": "node /tmp/yunfan-release-run/prebuild-gate.mjs package:release",
+    "package:release": "node scripts/package-release.mjs",
     bump: "yunfan-release bump",
     "package:directories": "yunfan-release package-directories",
     "upload:directories": "yunfan-release upload-directories"
@@ -11126,7 +11140,7 @@ function renderDshSkillMarkdown(nodeCommand, installedProgram) {
     "description: Profile CSV/TSV/JSONL/Markdown/XLSX datasets (<800 tokens), run deterministic data-wrangling recipes with Invariant Audit Ledger, audit N:M join fan-out & sum conservation, and export .xlsx with live Excel formulas or SVG charts.",
     "---",
     "",
-    "# Data Wrangler, Excel & BI \xB7 SheetForge (DeepSeek Harness)",
+    "# Excel Data Cleaning & Pivot \xB7 SheetForge (DeepSeek Harness)",
     "",
     `1. **Profile Table**: Run \`${cli} profile --file "<data.csv|xlsx>" --json\` for <800-token statistical schema & IQR outliers.`,
     `2. **Audit Join**: Run \`${cli} audit-join --left "<a.csv>" --right "<b.csv>" --left-key id --right-key id --json\` before merging tables.`,
@@ -41496,12 +41510,93 @@ _Exported locally with [SheetForge](https://www.zhiyuanv.com/sheetforge.html) \u
   };
 }
 
+// src/core/pii.ts
+var NAME_PART_RE = /email|phone|mobile|passport|password|passwd|idcard|address|apikey|creditcard|bankcard|bankaccount|nationalid|ipaddr/;
+var NAME_WORD_RE = /(?:^|_)(?:mail|tel|ssn|pwd|secret|token|iban|cvv|sfz|(?:id|card|account|acct|identity)_?(?:no|num|number))(?:_|$)/;
+var NAME_CJK_RE = /手机|电话|联系方式|邮箱|电子邮件|身份证|证件号|护照|银行卡|卡号|银行账|账号|帐号|密码|密钥|令牌|社保号|住址|地址/;
+var MEASURE_WORD_RE = /(?:^|_)(?:count|cnt|qty|quantity|amount|amt|total|revenue|sales|cost|price|rate|ratio|pct|percent|fee|opens|clicks|orders|score|volume|usage|minutes|duration)(?:_|$)/;
+var MEASURE_CJK_RE = /销量|数量|金额|次数|费用|话费|总额|占比|比率|价格|销售额/;
+var CREDENTIAL_RE = /password|passwd|pwd|secret|token|api_?key|密码|密钥|令牌/i;
+var EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+var EMBEDDED_EMAIL_RE = /[^\s@,;<>()]+@[^\s@,;<>()]+\.[A-Za-z]{2,}/g;
+var FORMATTED_PHONE_RE = /^(?:\+\d{8,15}|(?:\+\d{1,3}[\s.-]?)?(?:\(\d{3}\)\s?|\d{3}[\s.-])\d{3,4}[\s.-]\d{4})$/;
+var CN_MOBILE_RE = /^(?:\+?86[\s-]?)?1[3-9]\d[\s-]?\d{4}[\s-]?\d{4}$/;
+var CN_ID_RE = /^\d{6}(?:19|20)\d\d(?:0[1-9]|1[0-2])(?:0[1-9]|[12]\d|3[01])\d{3}[\dXx]$/;
+var SSN_RE = /^\d{3}-\d{2}-\d{4}$/;
+function words(name) {
+  return name.replace(/([a-z0-9])([A-Z])/g, "$1_$2").toLowerCase().replace(/[^a-z0-9]+/g, "_");
+}
+function isMeasureName(name) {
+  return MEASURE_WORD_RE.test(words(name)) || MEASURE_CJK_RE.test(name);
+}
+function isPiiName(name) {
+  if (isMeasureName(name)) return false;
+  const w = words(name);
+  return NAME_PART_RE.test(w.replaceAll("_", "")) || NAME_WORD_RE.test(w) || NAME_CJK_RE.test(name);
+}
+function isBankCard(value) {
+  if (!/^\d(?:[ -]?\d){12,18}$/.test(value)) return false;
+  const digits = value.replace(/[ -]/g, "");
+  if (!/^[3-6]/.test(digits)) return false;
+  if (/^62\d{14,17}$/.test(digits)) return true;
+  let sum = 0;
+  for (let i = 0; i < digits.length; i++) {
+    const d = Number(digits[digits.length - 1 - i]);
+    sum += i % 2 === 0 ? d : d > 4 ? d * 2 - 9 : d * 2;
+  }
+  return sum % 10 === 0;
+}
+function looksPersonal(value, measure) {
+  if (EMAIL_RE.test(value) || FORMATTED_PHONE_RE.test(value) || SSN_RE.test(value)) return true;
+  return !measure && (CN_MOBILE_RE.test(value) || CN_ID_RE.test(value) || isBankCard(value));
+}
+function isPiiColumn(name, values) {
+  if (isPiiName(name)) return true;
+  const measure = isMeasureName(name);
+  let seen = 0;
+  let hits = 0;
+  for (const value of values) {
+    if (value === null || value === void 0 || typeof value === "boolean") continue;
+    const text3 = String(value).trim();
+    if (!text3) continue;
+    if (looksPersonal(text3, measure)) hits++;
+    if (++seen >= 200) break;
+  }
+  return seen > 0 && hits * 2 >= seen;
+}
+function piiColumns(columns, rows) {
+  return new Set(columns.filter((col) => isPiiColumn(col, rows.map((row) => row[col]))));
+}
+function maskPiiValue(value, column = "") {
+  if (CREDENTIAL_RE.test(column)) return "***";
+  if (EMAIL_RE.test(value)) {
+    const [local, domain2] = value.split("@");
+    return `${local.slice(0, 1)}***@${domain2}`;
+  }
+  if (value.length <= 6) return "***";
+  return `${value.slice(0, 2)}***${value.slice(-2)}`;
+}
+function maskStrayPii(value, column) {
+  const text3 = value.trim();
+  if (looksPersonal(text3, isMeasureName(column))) return maskPiiValue(text3);
+  return value.replace(EMBEDDED_EMAIL_RE, (email3) => maskPiiValue(email3));
+}
+function maskRows(rows, pii) {
+  return rows.map(
+    (row) => Object.fromEntries(
+      Object.entries(row).map(([col, value]) => {
+        if (value === null || typeof value === "boolean") return [col, value];
+        if (pii.has(col)) return [col, String(value).trim() === "" ? value : maskPiiValue(String(value).trim(), col)];
+        if (typeof value !== "string") return [col, value];
+        return [col, maskStrayPii(value, col)];
+      })
+    )
+  );
+}
+
 // src/core/profiler.ts
 var CURRENCY_RE = /^\s*(?:\(\s*)?[¥$€£]\s*-?\d[\d,]*(?:\.\d+)?\s*\)?\s*$|^\s*-?\d[\d,]*(?:\.\d+)?\s*(?:USD|CNY|RMB|EUR)\s*$/i;
 var DATE_RE = /^\d{4}[-/]\d{1,2}[-/]\d{1,2}(?:[T\s]\d{2}:\d{2}(?::\d{2})?(?:\.\d+)?Z?)?$/;
-var PII_COL_RE = /(?:email|mail|phone|mobile|tel|ssn|passport|id_card|password|secret|token|api_key|address|ip_addr)/i;
-var EMAIL_VALUE_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-var PHONE_VALUE_RE = /^(?:\+?\d{1,3}[\s-]?)?(?:\(?\d{3}\)?[\s-]?\d{3,4}[\s-]?\d{4}|1[3-9]\d{9})$/;
 function parseNumericLike(val, allowCurrency = true) {
   if (val === null || val === void 0 || typeof val === "boolean") return { num: null, isCurrency: false };
   if (typeof val === "number") return Number.isFinite(val) ? { num: val, isCurrency: false } : { num: null, isCurrency: false };
@@ -41534,22 +41629,8 @@ function quantile(sorted, p) {
 function round4(n) {
   return Number(n.toFixed(4));
 }
-function isPiiColumn(name, nonNullSamples) {
-  if (PII_COL_RE.test(name)) return true;
-  if (nonNullSamples.length === 0) return false;
-  let hits = 0;
-  for (const s of nonNullSamples.slice(0, 20)) {
-    if (EMAIL_VALUE_RE.test(s) || PHONE_VALUE_RE.test(s)) hits++;
-  }
-  return hits >= Math.max(2, Math.ceil(Math.min(nonNullSamples.length, 20) * 0.5));
-}
-function maskPiiValue(val) {
-  if (EMAIL_VALUE_RE.test(val)) {
-    const [local, domain2] = val.split("@");
-    return `${local.slice(0, 1)}***@${domain2}`;
-  }
-  if (val.length <= 4) return "***";
-  return `${val.slice(0, 2)}***${val.slice(-2)}`;
+function truncate(val) {
+  return val.length > 32 ? `${val.slice(0, 29)}...` : val;
 }
 function estimateTokens(text3) {
   if (!text3) return 0;
@@ -41635,10 +41716,10 @@ function profileTable(dataset, options = {}) {
     else if (dateCount === nonNullCount) inferredType = "date";
     else if (dirtyCurrencyCount > 0 && numCount >= nonNullCount * 0.7) inferredType = "currency";
     else if (numCount >= nonNullCount * 0.8) inferredType = "number";
-    const piiRedacted = isPiiColumn(colName, rawStrings);
+    const piiRedacted = (options.piiColumns?.has(colName) ?? false) || isPiiColumn(colName, dataset.rows.map((row) => row[colName]));
     const sortedCounts = [...counts.entries()].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]));
     const topValues = sortedCounts.slice(0, maxCategories).map(([val, count]) => ({
-      value: piiRedacted ? maskPiiValue(val) : val.length > 32 ? `${val.slice(0, 29)}...` : val,
+      value: piiRedacted ? maskPiiValue(val, colName) : truncate(maskStrayPii(val, colName)),
       count,
       share: nonNullCount === 0 ? 0 : round4(count / nonNullCount)
     }));
@@ -41655,7 +41736,7 @@ function profileTable(dataset, options = {}) {
       dirtyCurrencyCount,
       topValues
     };
-    if (numbers.length > 0 && (inferredType === "integer" || inferredType === "number" || inferredType === "currency")) {
+    if (!piiRedacted && numbers.length > 0 && (inferredType === "integer" || inferredType === "number" || inferredType === "currency")) {
       const sorted = [...numbers].sort((a, b) => a - b);
       const sum = sorted.reduce((acc, n) => acc + n, 0);
       const mean = sum / sorted.length;
@@ -41738,7 +41819,9 @@ function formatTick(n) {
 function truncLabel(s, max = 14) {
   return s.length > max ? `${s.slice(0, max - 1)}\u2026` : s;
 }
-function generateChartSvg(dataset, options) {
+function generateChartSvg(dataset, options, carried) {
+  const pii = /* @__PURE__ */ new Set([...carried ?? [], ...piiColumns([options.xColumn, options.yColumn], dataset.rows)]);
+  const hideY = pii.has(options.yColumn);
   const width = Math.max(360, Math.min(1200, options.width ?? 680));
   const height = Math.max(220, Math.min(800, options.height ?? 320));
   const dark = options.theme === "dark";
@@ -41758,9 +41841,9 @@ function generateChartSvg(dataset, options) {
   const rawPoints = [];
   for (const row of dataset.rows) {
     const xRaw = row[options.xColumn] ?? "";
-    const yParsed = parseNumericLike(row[options.yColumn] ?? null, true).num;
+    const yParsed = hideY ? null : parseNumericLike(row[options.yColumn] ?? null, true).num;
     if (yParsed === null || !Number.isFinite(yParsed)) continue;
-    const xNum = parseNumericLike(xRaw, true).num;
+    const xNum = pii.has(options.xColumn) ? null : parseNumericLike(xRaw, true).num;
     rawPoints.push({
       xLabel: xRaw === null || xRaw === void 0 || xRaw === "" ? "(null)" : String(xRaw),
       xNum,
@@ -41777,11 +41860,15 @@ function generateChartSvg(dataset, options) {
   } else {
     points = rawPoints.slice(0, 120);
   }
+  points = points.map((p) => ({
+    ...p,
+    xLabel: pii.has(options.xColumn) ? maskPiiValue(p.xLabel, options.xColumn) : maskStrayPii(p.xLabel, options.xColumn)
+  }));
   if (points.length === 0) {
     const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${width} ${height}" width="${width}" height="${height}" role="img" aria-label="${esc2(title)}">
   <title>${esc2(title)}</title>
   <rect width="${width}" height="${height}" rx="10" fill="${bg}"/>
-  <text x="${width / 2}" y="${height / 2}" text-anchor="middle" fill="${muted}" font-family="system-ui,sans-serif" font-size="13">No numeric points for ${esc2(options.yColumn)}</text>
+  <text x="${width / 2}" y="${height / 2}" text-anchor="middle" fill="${muted}" font-family="system-ui,sans-serif" font-size="13">${esc2(hideY ? `${options.yColumn} holds personal data and is not charted` : `No numeric points for ${options.yColumn}`)}</text>
 </svg>`;
     return { svg, type: options.type, title, pointCount: 0, xColumn: options.xColumn, yColumn: options.yColumn };
   }
@@ -42097,9 +42184,10 @@ function cloneDataset(ds) {
   };
 }
 function numericColumnsIn(ds, explicit) {
-  if (explicit && explicit.length > 0) return explicit.filter((c) => ds.columns.includes(c));
+  const pii = piiColumns(ds.columns, ds.rows);
+  if (explicit && explicit.length > 0) return explicit.filter((c) => ds.columns.includes(c) && !pii.has(c));
   const out = [];
-  for (const col of ds.columns) {
+  for (const col of ds.columns.filter((c) => !pii.has(c))) {
     let numericCount = 0;
     let nonNull = 0;
     for (const row of ds.rows) {
@@ -42168,8 +42256,10 @@ function auditJoin(input2) {
     if (k === null) rightNullKeys++;
     else rightCounts.set(k, (rightCounts.get(k) ?? 0) + 1);
   }
-  const leftDuplicateKeys = [...leftCounts.entries()].filter(([, count]) => count > 1).map(([key, count]) => ({ key, count })).sort((a, b) => b.count - a.count || a.key.localeCompare(b.key));
-  const rightDuplicateKeys = [...rightCounts.entries()].filter(([, count]) => count > 1).map(([key, count]) => ({ key, count })).sort((a, b) => b.count - a.count || a.key.localeCompare(b.key));
+  const piiKeyColumn = piiColumns([input2.leftKey], input2.left.rows).size ? input2.leftKey : piiColumns([input2.rightKey], input2.right.rows).size ? input2.rightKey : null;
+  const shown = (key) => piiKeyColumn === null ? key : maskPiiValue(key, piiKeyColumn);
+  const leftDuplicateKeys = [...leftCounts.entries()].filter(([, count]) => count > 1).map(([key, count]) => ({ key: shown(key), count })).sort((a, b) => b.count - a.count || a.key.localeCompare(b.key));
+  const rightDuplicateKeys = [...rightCounts.entries()].filter(([, count]) => count > 1).map(([key, count]) => ({ key: shown(key), count })).sort((a, b) => b.count - a.count || a.key.localeCompare(b.key));
   let projectedRows = 0;
   let unmatchedLeftKeys = 0;
   const trackedCols = numericColumnsIn(input2.left, input2.sumColumns);
@@ -42317,6 +42407,20 @@ function validateRecipe(steps2) {
     }
   });
   return problems;
+}
+function carriedPii(input2, steps2) {
+  const pii = piiColumns(input2.columns, input2.rows);
+  for (const step of steps2) {
+    if (step.op === "derive") {
+      const refs = step.expression.match(/[\p{L}_][\p{L}\p{N}_]*/gu) ?? [];
+      if (refs.some((name) => pii.has(name))) pii.add(step.targetColumn);
+    } else if (step.op === "groupPivot") {
+      for (const metric of step.metrics) {
+        if (metric.agg !== "count" && pii.has(metric.column)) pii.add(metric.as || `${metric.column}_${metric.agg}`);
+      }
+    }
+  }
+  return pii;
 }
 function runRecipe(inputDataset, steps2, options = {}) {
   const problems = validateRecipe(steps2);
@@ -42630,9 +42734,10 @@ function runRecipe(inputDataset, steps2, options = {}) {
     summary: passed ? `Ledger PASSED (${steps2.length} steps, ${totalRowsIn} -> ${current.rows.length} rows, ${warningCount} warning(s)).` : `Ledger FLAGGED ${criticalCount} critical invariant violation(s) across ${steps2.length} steps (${totalRowsIn} -> ${current.rows.length} rows).`
   };
   const previewLimit = options.previewLimit ?? 25;
-  const previewRows = current.rows.slice(0, previewLimit);
-  const profile = profileTable(current);
-  const chart = options.chart ? generateChartSvg(current, options.chart) : void 0;
+  const pii = /* @__PURE__ */ new Set([...carriedPii(inputDataset, steps2), ...piiColumns(current.columns, current.rows)]);
+  const previewRows = maskRows(current.rows.slice(0, previewLimit), pii);
+  const profile = profileTable(current, { piiColumns: pii });
+  const chart = options.chart ? generateChartSvg(current, options.chart, pii) : void 0;
   return {
     dataset: current,
     previewRows,

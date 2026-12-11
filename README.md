@@ -1,6 +1,4 @@
-# Data Wrangler, Excel & BI · SheetForge
-
-[![zhiyuanvision-lang/SheetForge MCP server](https://glama.ai/mcp/servers/zhiyuanvision-lang/SheetForge/badges/score.svg)](https://glama.ai/mcp/servers/zhiyuanvision-lang/SheetForge)
+# Excel Data Cleaning & Pivot · SheetForge
 
 > **100% local tabular data wrangler, privacy-safe `<800-token` profiler, N:M join invariant audit ledger, real OpenXML `.xlsx` formula engine, and deterministic SVG BI studio — zero cloud calls, zero native addons.**
 
@@ -37,7 +35,7 @@ npx -y sheetforge-mcp@latest install --hosts antigravity
 
 ### VS Code / Cursor / Windsurf / TRAE
 
-Install **Data Wrangler, Excel & BI · SheetForge** (`inkmap.sheetforge-vscode`) from the [VS Code Marketplace](https://marketplace.visualstudio.com/items?itemName=inkmap.sheetforge-vscode) or [Open VSX](https://open-vsx.org/extension/inkmap/sheetforge-vscode).
+Install **Excel Data Cleaning & Pivot · SheetForge** (`inkmap.sheetforge-vscode`) from the [VS Code Marketplace](https://marketplace.visualstudio.com/items?itemName=inkmap.sheetforge-vscode) or [Open VSX](https://open-vsx.org/extension/inkmap/sheetforge-vscode).
 
 ### ChatGPT & OpenAI Codex (Universal Agent Plugin & GitHub Marketplace)
 

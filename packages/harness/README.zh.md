@@ -1,4 +1,4 @@
-# 本地表格数据清洗与透视分析 · SheetForge (`dsh-sheetforge`)
+# Excel表格数据清洗与数据透视表 · SheetForge (`dsh-sheetforge`)
 
 在 DeepSeek Harness 右侧栏直接清洗 CSV / TSV / JSONL / Markdown / `.xlsx` 表格、生成 `<800-token` 脱敏统计画像、拦截 `N:M` Join 扇出膨胀与总和漂移，并导出带实时 Excel 公式的 `.xlsx` 与确定性 SVG BI 图表。
 

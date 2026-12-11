@@ -1,10 +1,10 @@
 {
-  "displayName": "本地表格数据清洗与透视分析 · SheetForge",
-  "description": "本地表格清洗与透视分析：纯离线读写含公式 .xlsx 与 CSV/JSONL，输出 <800 Token 脱敏画像、Join 扇出与总和守恒审计账本及 SVG 图表，数据不出本机。",
+  "displayName": "Excel表格数据清洗与数据透视表 · SheetForge",
+  "description": "Excel表格数据清洗与数据透视表：给 Excel、CSV 做表格清洗（去重、补空值），按键多表关联（类似 VLOOKUP）并核对金额总和，导出带公式的 .xlsx 和 SVG 图表；画像自动脱敏，数据不出本机。",
   "sheetforge.openStudio.title": "SheetForge: 打开数据清洗与 Excel BI 工作台",
   "sheetforge.profileActiveFile.title": "SheetForge: 分析当前表格文件统计画像",
   "sheetforge.rateExtension.title": "SheetForge: 五星好评鼓励 ⭐",
-  "walkthrough.title": "30 秒上手 SheetForge 本地表格清洗与 Excel BI 工作台",
+  "walkthrough.title": "30 秒上手 SheetForge Excel表格数据清洗与数据透视表",
   "walkthrough.description": "纯离线生成 <800 Token 脱敏统计画像、拦截 N:M Join 扇出与总和漂移，并导出带实时公式的 .xlsx 与 SVG 图表。",
   "walkthrough.stepProfile.title": "1. 生成 <800 Token 隐私脱敏统计画像",
   "walkthrough.stepProfile.description": "本地解析 CSV、TSV、JSONL、Markdown 表格与 .xlsx，自动推断列类型、分位数、IQR 离群点并掩码 PII 字段。\n[分析当前表格](command:sheetforge.profileActiveFile)",

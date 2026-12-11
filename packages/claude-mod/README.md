@@ -1,4 +1,4 @@
-# Data Wrangler, Excel & BI · SheetForge
+# Excel Data Cleaning & Pivot · SheetForge
 
 Full local plugin package for Claude Code (including bundled `bin/sheetforge.cjs` and `.mcp.json`).
 

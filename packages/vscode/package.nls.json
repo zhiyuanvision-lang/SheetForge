@@ -1,10 +1,10 @@
 {
-  "displayName": "Data Wrangler, Excel & BI · SheetForge",
-  "description": "Local data wrangler, <800-token statistical profiler, N:M join invariant audit ledger, real .xlsx formula engine, and SVG BI studio for CSV, TSV, JSONL, Markdown & Excel across Cursor, Claude Code, Codex, DSH & VS Code.",
+  "displayName": "Excel Data Cleaning & Pivot · SheetForge",
+  "description": "Excel data cleaning and pivot table: dedupe, fill blanks and filter CSV, JSONL and .xlsx files, join tables with fan-out and sum checks, export Excel with live formulas or SVG charts. Local data wrangler for Cursor, Claude Code, VS Code.",
   "sheetforge.openStudio.title": "SheetForge: Open Data Wrangler & BI Studio",
   "sheetforge.profileActiveFile.title": "SheetForge: Profile Active CSV / TSV / JSONL File",
   "sheetforge.rateExtension.title": "SheetForge: Rate 5 Stars ⭐",
-  "walkthrough.title": "Get Started with SheetForge Data Wrangler & Excel BI in 30s",
+  "walkthrough.title": "Get Started with SheetForge Excel Data Cleaning in 30s",
   "walkthrough.description": "Profile CSV/Excel in <800 tokens, catch N:M join fan-out & sum drift, and export real .xlsx workbooks with formulas and SVG charts.",
   "walkthrough.stepProfile.title": "1. Profile Tabular Data in <800 Privacy-Safe Tokens",
   "walkthrough.stepProfile.description": "Inspect CSV, TSV, JSONL, Markdown tables, or .xlsx files locally with inferred types, quantiles, IQR outliers, and automatic PII masking.\n[Profile Active File](command:sheetforge.profileActiveFile)",
