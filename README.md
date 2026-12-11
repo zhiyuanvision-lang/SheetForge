@@ -1,5 +1,7 @@
 # Excel Data Cleaning & Pivot · SheetForge
 
+[![Indexed on TensorBlock MCP Index](https://mcp-index.tensorblock.co/v1/servers/github-zhiyuanvision-lang-sheetforge-2271c6c8/badge.svg)](https://www.tensorblock.co/mcp/servers/github-zhiyuanvision-lang-sheetforge-2271c6c8)
+
 > **100% local tabular data wrangler, privacy-safe `<800-token` profiler, N:M join invariant audit ledger, real OpenXML `.xlsx` formula engine, and deterministic SVG BI studio — zero cloud calls, zero native addons.**
 
 ![SheetForge Demo](assets/demo-sheetforge-en.gif)
